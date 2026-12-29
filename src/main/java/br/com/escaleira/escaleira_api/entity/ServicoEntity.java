@@ -1,6 +1,5 @@
 package br.com.escaleira.escaleira_api.entity;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.AllArgsConstructor;
@@ -23,11 +22,6 @@ public class ServicoEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID_SERVICO")
     private Long idServico;
-
-    @Builder.Default
-    @OneToMany(mappedBy = "servico", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonManagedReference
-    private List<PlanoEntity> planos = new ArrayList<>();
 
     @Column(name = "NOME", nullable = false, length = 120)
     private String nome;
@@ -64,4 +58,12 @@ public class ServicoEntity {
     protected void preUpdate() {
         this.atualizadoEm = OffsetDateTime.now();
     }
+
+    @Builder.Default
+    @OneToMany(mappedBy = "servico", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<PlanoEntity> planos = new ArrayList<>();
+
+    @Builder.Default
+    @OneToMany(mappedBy = "servico", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<AgendamentoEntity> agendamentos = new ArrayList<>();
 }

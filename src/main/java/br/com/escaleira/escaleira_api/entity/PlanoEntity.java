@@ -1,11 +1,12 @@
 package br.com.escaleira.escaleira_api.entity;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.OffsetDateTime;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
 @Entity
@@ -25,7 +26,6 @@ public class PlanoEntity {
             name = "SERVICO_ID",
             nullable = false,
             foreignKey = @ForeignKey(name = "fk_servicos_planos"))
-    @JsonBackReference
     private ServicoEntity servico;
 
     @Column(name = "NOME", nullable = false, length = 120)
@@ -66,4 +66,8 @@ public class PlanoEntity {
     protected void preUpdate() {
         this.atualizadoEm = OffsetDateTime.now();
     }
+
+    @Builder.Default
+    @OneToMany(mappedBy = "plano", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<AgendamentoEntity> agendamentos = new ArrayList<>();
 }
