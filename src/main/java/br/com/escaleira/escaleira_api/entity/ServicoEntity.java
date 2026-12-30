@@ -66,4 +66,12 @@ public class ServicoEntity {
     @Builder.Default
     @OneToMany(mappedBy = "servico", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<AgendamentoEntity> agendamentos = new ArrayList<>();
+
+    @Builder.Default
+    @OneToMany(
+            mappedBy = "servico",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<ServicoModalidadeEntity> servicosModalidades = new ArrayList<>();
 }

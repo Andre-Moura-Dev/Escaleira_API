@@ -70,4 +70,12 @@ public class PlanoEntity {
     @Builder.Default
     @OneToMany(mappedBy = "plano", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<AgendamentoEntity> agendamentos = new ArrayList<>();
+
+    @Builder.Default
+    @OneToMany(
+            mappedBy = "plano",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<PlanoModalidadeEntity> planosModalidades = new ArrayList<>();
 }

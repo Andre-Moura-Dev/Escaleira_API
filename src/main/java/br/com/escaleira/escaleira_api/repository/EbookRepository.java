@@ -6,4 +6,10 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface EbookRepository extends JpaRepository<EbookEntity, Long> {
+
+    boolean existsBySlugIgnoreCase(String slug);
+
+    boolean existsBySlugIgnoreCaseAndIdEbookNot(
+            String slug, Long idEbook
+    );
 }

@@ -32,4 +32,20 @@ public class ModalidadeEntity {
     @Builder.Default
     @OneToMany(mappedBy = "modalidade", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<AgendamentoEntity> agendamentos = new ArrayList<>();
+
+    @Builder.Default
+    @OneToMany(
+            mappedBy = "modalidade",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<ServicoModalidadeEntity> servicosModalidades = new ArrayList<>();
+
+    @Builder.Default
+    @OneToMany(
+            mappedBy = "modalidade",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<PlanoModalidadeEntity> planosModalidades = new ArrayList<>();
 }
